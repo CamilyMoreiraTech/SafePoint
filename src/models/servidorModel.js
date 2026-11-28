@@ -4,7 +4,7 @@ var escapar = require("../database/escapar-texto");
 function listar() {
     console.log("ACESSEI O SERVIDOR MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function listar()");
 
-    // a view já traz só os aprovados, com os temas ("games,leitura") e as médias das avaliações
+    // a view já traz só os aprovados, com os temas e as médias das avaliações
     // (ver vw_servidores_aprovados no script-tabelas.sql)
     // ordem: maior média de segurança primeiro; empate = quem tem mais avaliações fica na frente
     var instrucaoSql = `

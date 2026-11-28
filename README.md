@@ -39,9 +39,40 @@ Mulheres que se encaixam em um ou mais destes nichos e buscam comunidades acolhe
 
 A proposta é reunir esses três nichos em um único espaço, incentivando o compartilhamento de experiências e a construção de comunidades mais acolhedoras.
 
+## ✨ Funcionalidades
+
+| Tela | O que faz |
+|---|---|
+| Home | Apresenta o projeto e mostra os números da comunidade (servidores, avaliações e usuárias). |
+| Cadastro e login | A usuária cria a conta, escolhe seus interesses e entra no site. |
+| Indicar servidor | A usuária indica um servidor do Discord, com nome, descrição, link e temas. |
+| Moderação | A moderadora aprova ou recusa os servidores indicados e pode remover um servidor. |
+| Servidores | Lista os servidores aprovados por ordem de segurança, com filtro por tema, notas e mini gráfico dos critérios. |
+| Avaliar servidor | A usuária dá notas de 1 a 5 em segurança, moderação, acolhimento e atividade, informa se presenciou toxicidade e deixa um comentário. |
+| Comentários | Mostra os comentários das usuárias sobre cada servidor. |
+| Dashboard | Indicadores, ranking dos mais seguros e gráficos de toxicidade, temas e faixa etária. |
+| Minha área | Dados da usuária, servidores que ela indicou e avaliações que ela fez, com opção de editar ou excluir. |
+| Sobre | Conta a história e o propósito do SafePoint. |
+
+## 📏 Regras de negócio
+
+- Todo servidor indicado começa como **pendente** e só aparece nas listas e na dashboard depois de **aprovado** por uma moderadora.
+- Cada usuária pode avaliar cada servidor **uma única vez** (depois, pode editar a avaliação).
+- As notas vão de **1 a 5**, e os dados são validados no site e de novo na API.
+- Nenhuma página pública mostra o e-mail ou outros dados pessoais das usuárias.
+- Só moderadoras podem aprovar, recusar ou remover servidores, e a API confere isso no banco.
+
+## 🌍 ODS da ONU
+
+| ODS | Como o SafePoint apoia |
+|---|---|
+| 5 · Igualdade de gênero (principal) | Combate o assédio contra mulheres no espaço digital. |
+| 10 · Redução das desigualdades | Inclui mulheres em comunidades de games, artesanato e leitura. |
+| 16 · Paz, justiça e instituições eficazes | Dá destaque a comunidades pacíficas e bem moderadas. |
+
 ## 🛠️ Tecnologias
 
-As tecnologias previstas para o desenvolvimento do SafePoint são:
+As tecnologias utilizadas no desenvolvimento do SafePoint são:
 
 | Tecnologia | Utilização |
 |---|---|
@@ -49,14 +80,70 @@ As tecnologias previstas para o desenvolvimento do SafePoint são:
 | CSS3 | Estilização e identidade visual. |
 | JavaScript puro | Interações e lógica do front-end, sem frameworks. |
 | Chart.js | Criação dos gráficos da dashboard. |
-| Node.js | Ambiente utilizado para executar o back-end. |
-| web-data-viz | API fornecida pela faculdade. |
-| MySQL | Armazenamento dos dados. |
-| VS Code | Edição do código e execução do front-end com Live Server. |
-| MySQL Workbench | Criação e gerenciamento do banco de dados. |
+| Node.js e Express | Back-end: rotas da API e entrega das páginas da pasta `public`. |
+| web-data-viz | Base do projeto, com a API em Node.js fornecida pela faculdade. |
+| MySQL | Armazenamento dos dados, em uma máquina virtual Linux. |
+| MySQL Workbench | Criação do DER e gerenciamento do banco de dados. |
+| VS Code | Edição do código. |
 | Git e GitHub | Versionamento e hospedagem do código-fonte. |
+| Trello | Organização do backlog e das sprints. |
+| opencode e Claude | Apoio com IA para tirar dúvidas, revisar código e documentar, seguindo as regras do `AGENTS.md`. |
 
-👩‍💻 Autoria
+## 📁 Estrutura de pastas
+
+```
+SafePoint/
+├── app.js                  # inicia a API e entrega as páginas da pasta public
+├── public/                 # front-end
+│   ├── *.html              # uma página para cada tela
+│   ├── css/                # estilos
+│   ├── js/                 # um JS para cada página (o único que conversa com a API)
+│   └── assets/imgs/        # imagens
+└── src/                    # back-end
+    ├── routes/             # endereços da API (usuarios, servidores, avaliacoes)
+    ├── controllers/        # validam os dados e decidem a resposta
+    ├── models/             # instruções SQL
+    └── database/           # conexão com o banco e script das tabelas
+```
+
+## 🚀 Como executar
+
+1. Clone o repositório e instale as dependências:
+   ```bash
+   npm i
+   ```
+2. No MySQL, rode o script `src/database/script-tabelas.sql` para criar o banco, as tabelas e a view.
+3. Crie o arquivo `.env.dev` na raiz do projeto com as variáveis abaixo, preenchidas com os dados do seu banco:
+   ```
+   AMBIENTE_PROCESSO=desenvolvimento
+   DB_HOST=
+   DB_DATABASE=
+   DB_USER=
+   DB_PASSWORD=
+   DB_PORT=
+   APP_PORT=
+   APP_HOST=
+   ```
+4. Inicie a API:
+   ```bash
+   npm start
+   ```
+5. Abra no navegador `http://localhost:` seguido da porta definida em `APP_PORT`.
+
+> A API precisa estar rodando para o site funcionar, porque todas as telas buscam os dados nela.
+
+## 🗂️ Organização do projeto
+
+- **Metodologia:** Scrum adaptado para uma pessoa, com 6 sprints semanais.
+- **Backlog:** 33 requisitos estimados em pontos (Fibonacci), acompanhados no Trello e em um gráfico de burndown.
+- **Resultado:** todos os 171 pontos planejados foram entregues.
+- **Versionamento:** commits em português, curtos e com prefixo (`feat:`, `fix:`, `docs:`, `style:`).
+
+## 📄 Licença
+
+Este projeto foi construído sobre a base web-data-viz, distribuída sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
+
+## 👩‍💻 Autoria
 Projeto acadêmico desenvolvido por:
 - Autora: Camily Oliveira Camargo Moreira
 - Curso: Análise e Desenvolvimento de Sistemas (ADS)
