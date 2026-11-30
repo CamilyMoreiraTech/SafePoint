@@ -31,7 +31,7 @@ INSERT INTO interesse_usuaria (fk_usuaria, fk_tema) VALUES
 	(109, 1), (109, 3),
 	(110, 2), (110, 3);
 
--- 6 aprovados, 1 pendente e 1 recusado (só os aprovados aparecem na dashboard)
+-- 6 aprovados, 2 pendentes (para a moderadora aprovar) e 1 recusado (só os aprovados aparecem na dashboard)
 INSERT INTO servidor (id, nome, link_convite, descricao, status, fk_usuaria, fk_moderadora) VALUES
 	(101, 'Cantinho das Gamers', 'https://discord.gg/exemplo-cantinho', 'Servidor para jogar em grupo com calma e sem pressão.', 'aprovado', 102, 101),
 	(102, 'Ponto Cruz', 'https://discord.gg/exemplo-pontocruz', 'Bordado, crochê e troca de receitas.', 'aprovado', 103, 101),
@@ -40,7 +40,8 @@ INSERT INTO servidor (id, nome, link_convite, descricao, status, fk_usuaria, fk_
 	(105, 'Fios e Fases', 'https://discord.gg/exemplo-fiosefases', 'Artesanato e jogos tranquilos no mesmo lugar.', 'aprovado', 106, 101),
 	(106, 'Arena Livre', 'https://discord.gg/exemplo-arenalivre', 'Servidor grande de jogos competitivos.', 'aprovado', 107, 101),
 	(107, 'Leitoras da Madrugada', 'https://discord.gg/exemplo-madrugada', 'Leituras em conjunto para quem dorme tarde.', 'pendente', 108, NULL),
-	(108, 'Squad Ranked BR', 'https://discord.gg/exemplo-squadranked', 'Times para subir de elo.', 'recusado', 109, 101);
+	(108, 'Squad Ranked BR', 'https://discord.gg/exemplo-squadranked', 'Times para subir de elo.', 'recusado', 109, 101),
+	(109, 'Ateliê das Miniaturas', 'https://discord.gg/exemplo-miniaturas', 'Pintura de miniaturas e dicas para iniciantes.', 'pendente', 110, NULL);
 
 INSERT INTO tema_servidor (fk_servidor, fk_tema) VALUES
 	(101, 1),
@@ -50,7 +51,8 @@ INSERT INTO tema_servidor (fk_servidor, fk_tema) VALUES
 	(105, 1), (105, 2),
 	(106, 1),
 	(107, 3),
-	(108, 1);
+	(108, 1),
+	(109, 2);
 
 
 INSERT INTO avaliacao (nota_seguranca, nota_moderacao, nota_acolhimento, nota_atividade, presenciou_toxicidade, comentario, fk_usuaria, fk_servidor) VALUES
